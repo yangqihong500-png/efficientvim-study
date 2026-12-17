@@ -1,0 +1,53 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "efficientvim-study"
+version = "0.1.0"
+description = "Course-scale reproduction and efficiency analysis of EfficientViM (CVPR 2025) on CIFAR-100"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "numpy>=1.26",
+    "pyyaml>=6.0",
+    "torch>=2.2",
+    "torchvision>=0.17",
+    "timm>=1.0",
+    "matplotlib>=3.8",
+    "pandas>=2.2",
+    "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "pytest-cov>=5",
+    "ruff>=0.8",
+]
+flops = [
+    "fvcore>=0.1.5",
+]
+
+[project.scripts]
+efficientvim-study = "efficientvim_study.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/efficientvim_study"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+exclude = ["reference", "audit", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-markers --strict-config"
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["efficientvim_study"]
+branch = true
