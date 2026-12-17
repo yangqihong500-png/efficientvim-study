@@ -1,0 +1,35 @@
+data:
+  dataset: cifar100
+  data_dir: data/raw
+  split_file: data/splits/cifar100_val10_seed42.json
+  val_ratio: 0.1
+  split_seed: 42
+  num_workers: 2
+  pin_memory: true
+
+model:
+  name: efficientvim_cifar_mini
+  num_classes: 100
+
+train:
+  epochs: 2
+  batch_size: 128
+  grad_accum_steps: 1
+  optimizer: adamw
+  lr: 0.001
+  weight_decay: 0.05
+  warmup_epochs: 1
+  min_lr: 0.00001
+  label_smoothing: 0.1
+  grad_clip: 1.0
+  use_amp: true
+  early_stopping_patience: 0
+  seed: 42
+  resume: false
+
+distill:
+  enabled: false
+
+output:
+  output_dir: results/raw
+  experiment_name: P1_Smoke_EfficientViM_Mini

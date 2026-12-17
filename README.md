@@ -73,7 +73,29 @@ python -m efficientvim_study.cli inspect-models --show-stages
 
 ## 训练、评估与效率测量
 
-> 统一训练器、评估与延迟基准子命令将在 `feature/1-unified-trainer` 分支通过 PR 合并后补充完整复现命令。
+所有命令均支持 `--help`，且每个实验对应 `configs/` 下的唯一 YAML 配置：
+
+```bash
+# 1. GPU 快速冒烟训练（2 epochs，下载 CIFAR-100 并锁定 45k/5k 划分索引）
+python -m efficientvim_study.cli train --config configs/smoke_test.yaml --seed 42
+
+# 2. 正式训练（示例：ResNet-18 基线 / EfficientViM-CIFAR-M1 / HSM 消融，均跑 3 种子 42, 1024, 2026）
+python -m efficientvim_study.cli train --config configs/resnet18_cifar100.yaml --seed 42
+python -m efficientvim_study.cli train --config configs/efficientvim_cifar_m1.yaml --seed 42
+python -m efficientvim_study.cli train --config configs/ablation_conv_equiv.yaml --seed 42
+
+# 3. 方案冻结后在独立测试集上无偏评估（同时导出逐样本预测、逐类准确率与混淆矩阵）
+python -m efficientvim_study.cli evaluate \
+  --config configs/efficientvim_cifar_m1.yaml \
+  --checkpoint results/raw/P1_EfficientViM_M1_seed42/best_model.pt \
+  --split test --seed 42
+
+# 4. RTX 4050 效率基准测量（预热 50 次 + CUDA 同步，覆盖多分辨率与多 batch 吞吐）
+python -m efficientvim_study.cli benchmark \
+  --image-sizes 32 64 224 \
+  --batch-sizes 1 16 64 128 \
+  --precision fp32 --warmup 50 --iters 100
+```
 
 ## 测试和代码检查命令
 
