@@ -11,7 +11,11 @@ from torch.utils.data import DataLoader, TensorDataset
 from efficientvim_study.benchmark import run_benchmark_suite
 from efficientvim_study.config import ExperimentConfig
 from efficientvim_study.evaluate import evaluate_checkpoint
-from efficientvim_study.train import train_experiment
+from efficientvim_study.train import (
+    _capture_rng_states,
+    _restore_rng_states,
+    train_experiment,
+)
 
 
 def _make_synthetic_loader(
@@ -89,3 +93,12 @@ def test_end_to_end_train_resume_evaluate_and_benchmark(tmp_path: Path) -> None:
     assert len(rows) == 2
     assert (bench_dir / "benchmark_fp32.csv").exists()
     assert (bench_dir / "benchmark_fp32.json").exists()
+
+
+def test_restore_rng_states_casts_non_byte_tensor_safely() -> None:
+    """回归测试：确保断点恢复时 RNG 状态强制转为 CPU ByteTensor 不报 TypeError。"""
+    states = _capture_rng_states()
+    # 模拟异常 dtype 状态，验证 _restore_rng_states 能安全转回 uint8 ByteTensor
+    states["torch_cpu"] = states["torch_cpu"].to(torch.int64)
+    _restore_rng_states(states)
+    assert torch.get_rng_state().dtype == torch.uint8

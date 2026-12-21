@@ -113,9 +113,13 @@ def _capture_rng_states() -> dict[str, Any]:
 def _restore_rng_states(states: dict[str, Any]) -> None:
     random.setstate(states["python"])
     np.random.set_state(states["numpy"])
-    torch.set_rng_state(states["torch_cpu"])
+    # torch.load(..., map_location="cuda") 会把 ByteTensor 搬到 GPU，
+    # 而 set_rng_state 严格要求 CPU uint8 ByteTensor，必须显式转回 CPU。
+    cpu_state = states["torch_cpu"].detach().cpu().to(torch.uint8)
+    torch.set_rng_state(cpu_state)
     if torch.cuda.is_available() and "torch_cuda" in states:
-        torch.cuda.set_rng_state_all(states["torch_cuda"])
+        cuda_states = [s.detach().cpu().to(torch.uint8) for s in states["torch_cuda"]]
+        torch.cuda.set_rng_state_all(cuda_states)
 
 
 def _train_one_epoch(
