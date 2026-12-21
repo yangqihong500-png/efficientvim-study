@@ -203,10 +203,12 @@ def build_cifar100_loaders(
     generator.manual_seed(cfg.train.seed)
 
     pin_memory = cfg.data.pin_memory and torch.cuda.is_available()
+    persistent = cfg.data.num_workers > 0
     common_kwargs = {
         "batch_size": cfg.train.batch_size,
         "num_workers": cfg.data.num_workers,
         "pin_memory": pin_memory,
+        "persistent_workers": persistent,
     }
 
     train_loader = DataLoader(
