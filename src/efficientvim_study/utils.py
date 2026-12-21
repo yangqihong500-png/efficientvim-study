@@ -21,6 +21,7 @@ def seed_everything(seed: int, deterministic: bool = True) -> None:
         deterministic: 是否启用 PyTorch 确定性算法告警模式。
     """
     os.environ["PYTHONHASHSEED"] = str(seed)
+    os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)

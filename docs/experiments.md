@@ -68,4 +68,5 @@
 | 实验编号 | 研究问题 | 唯一改动 | 代码 Commit & 配置 | 环境与命令 | 关键结果（Val / Test / 资源） | 判断与结论 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `P1_Audit_M1_Forward` | 官方 M1 能否在 RTX 4050 复现结构与 FLOPs，直接喂 32×32 会怎样？ | 无（原版官方 M1） | 上游 `304340cb` | RTX 4050, PyTorch 2.5.1+cu121, `python audit\audit_official_forward.py` | 6.68M Params, 238.9M FLOPs; 32×32 在 Stage2 塌缩为 1×1 | **层级 A 通过**；证实必须修改 Stem 下采样倍率以适配 CIFAR-100 |
+| `P1_Smoke_EfficientViM_Mini_seed42` | 统一训练器在 RTX 4050 真实 CIFAR-100 上能否无报错收敛并锁定划分？ | 2 epochs 冒烟配置 | `8852aac`, `configs/smoke_test.yaml` | RTX 4050, AMP fp16, BS=128, `python -m efficientvim_study.cli train --config configs/smoke_test.yaml --seed 42` | 划分锁定 `45000/5000`；ep1 val 18.20% → ep2 **26.60%**（top5 58.76%）；总耗时 94.3s（~47s/ep）；峰值显存 **720.4 MB** | **GPU 冒烟通过**；收敛健康、显存余量充足；发现 Windows 每轮重建 worker 耗时较高，开启 `persistent_workers` 优化 |
 | *(待填：P1_Baseline_ResNet18...)* | | | | | | |
