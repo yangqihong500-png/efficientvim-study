@@ -276,6 +276,24 @@ def plot_pareto_frontier(summary_df: pd.DataFrame, out_dir: Path) -> None:
 
     fig, axes = plt.subplots(1, 2, figsize=(12.5, 4.8), dpi=300)
 
+    # 为相近散点配置专属文字偏移，避免标签重叠
+    offsets_params: dict[str, tuple[int, int]] = {
+        "MobileNetV3-Small": (8, -2),
+        "EfficientViM-Mini": (8, -10),
+        "EfficientViM-Mini + KD": (8, 6),
+        "EfficientViM-M1": (8, -11),
+        "Ablation: ConvEquiv": (-95, 8),
+        "ResNet-18": (-60, -12),
+    }
+    offsets_lat: dict[str, tuple[int, int]] = {
+        "ResNet-18": (8, -4),
+        "MobileNetV3-Small": (8, -2),
+        "Ablation: ConvEquiv": (-95, 8),
+        "EfficientViM-M1": (-95, -14),
+        "EfficientViM-Mini + KD": (-120, 6),
+        "EfficientViM-Mini": (-100, -12),
+    }
+
     # 左图：Test Top-1 vs Params (M)
     for _, row in valid.iterrows():
         label = str(row["Method"])
@@ -293,8 +311,8 @@ def plot_pareto_frontier(summary_df: pd.DataFrame, out_dir: Path) -> None:
             label,
             (row["Params (M)"], row["Test Top-1 Mean"]),
             textcoords="offset points",
-            xytext=(6, 4),
-            fontsize=8,
+            xytext=offsets_params.get(label, (6, 4)),
+            fontsize=8.2,
         )
 
     # 标记 Pareto 前沿（参数越少、精度越高）
@@ -312,6 +330,7 @@ def plot_pareto_frontier(summary_df: pd.DataFrame, out_dir: Path) -> None:
     axes[0].set_title("Accuracy vs. Parameters on CIFAR-100 (Test, 3 Seeds)")
     axes[0].set_xlabel("Parameters (M) ↓")
     axes[0].set_ylabel("Test Top-1 Accuracy (%) ↑")
+    axes[0].set_xlim(0.8, 12.6)
     axes[0].grid(True, linestyle="--", alpha=0.4)
 
     # 右图：Test Top-1 vs BS=1 Latency (ms)
@@ -333,12 +352,13 @@ def plot_pareto_frontier(summary_df: pd.DataFrame, out_dir: Path) -> None:
                 label,
                 (row["BS=1 Latency (ms)"], row["Test Top-1 Mean"]),
                 textcoords="offset points",
-                xytext=(6, 4),
-                fontsize=8,
+                xytext=offsets_lat.get(label, (6, 4)),
+                fontsize=8.2,
             )
         axes[1].set_title("Accuracy vs. Batch-1 Latency (RTX 4050 FP32, 32x32)")
         axes[1].set_xlabel("Batch-1 Latency (ms/img) ↓")
         axes[1].set_ylabel("Test Top-1 Accuracy (%) ↑")
+        axes[1].set_xlim(2.5, 16.8)
         axes[1].grid(True, linestyle="--", alpha=0.4)
 
     fig.tight_layout()

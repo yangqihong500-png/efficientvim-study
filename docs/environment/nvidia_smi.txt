@@ -1,0 +1,40 @@
+Wed Dec 16 17:39:31 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 596.49                 Driver Version: 596.49         CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                  Driver-Model | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 4050 ...  WDDM  |   00000000:01:00.0  On |                  N/A |
+| N/A   50C    P5              5W /  105W |     631MiB /   6141MiB |     29%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A            2120    C+G   C:\Windows\System32\dwm.exe           N/A      |
+|    0   N/A  N/A            6604    C+G   ...lpaper_engine\wallpaper32.exe      N/A      |
+|    0   N/A  N/A            9192    C+G   ...2p2nqsd0c76g0\app\ChatGPT.exe      N/A      |
+|    0   N/A  N/A           10528    C+G   ...8bbwe\PhoneExperienceHost.exe      N/A      |
+|    0   N/A  N/A           11232    C+G   ...2txyewy\CrossDeviceResume.exe      N/A      |
+|    0   N/A  N/A           12232    C+G   ...ntrolPanel\SystemSettings.exe      N/A      |
+|    0   N/A  N/A           13172    C+G   C:\Windows\explorer.exe               N/A      |
+|    0   N/A  N/A           13232    C+G   ...indows\System32\ShellHost.exe      N/A      |
+|    0   N/A  N/A           14236    C+G   ...ows\System32\NahimicSvc64.exe      N/A      |
+|    0   N/A  N/A           15256    C+G   ..._cw5n1h2txyewy\SearchHost.exe      N/A      |
+|    0   N/A  N/A           15312    C+G   ...y\StartMenuExperienceHost.exe      N/A      |
+|    0   N/A  N/A           18536    C+G   ....0.4370.61\msedgewebview2.exe      N/A      |
+|    0   N/A  N/A           20736    C+G   ...App_cw5n1h2txyewy\LockApp.exe      N/A      |
+|    0   N/A  N/A           22080    C+G   ...t\Edge\Application\msedge.exe      N/A      |
+|    0   N/A  N/A           22412    C+G   ...IA App\CEF\NVIDIA Overlay.exe      N/A      |
+|    0   N/A  N/A           22616    C+G   ...5n1h2txyewy\TextInputHost.exe      N/A      |
+|    0   N/A  N/A           23004    C+G   ...em32\ApplicationFrameHost.exe      N/A      |
+|    0   N/A  N/A           23320    C+G   ...4__w2gh52qy24etm\Nahimic3.exe      N/A      |
+|    0   N/A  N/A           23388    C+G   ...IA App\CEF\NVIDIA Overlay.exe      N/A      |
+|    0   N/A  N/A           26092    C+G   ...\codex-computer-use-swift.exe      N/A      |
+|    0   N/A  N/A           26108    C+G   ...odules\SE\SmartEngineTray.exe      N/A      |
++-----------------------------------------------------------------------------------------+

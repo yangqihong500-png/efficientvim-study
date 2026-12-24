@@ -1,0 +1,19 @@
+exp_prefix,label,model_name,seed,params_m,best_epoch,final_train_top1,val_top1,test_top1,test_top5,test_loss,train_time_min,peak_train_mem_mb
+P1_Baseline_MobileNetV3Small,MobileNetV3-Small,mobilenet_v3_small_cifar,42,1.6204,111,99.9422,66.62,65.9,86.82,1.5542,26.39295,396.47
+P1_Baseline_MobileNetV3Small,MobileNetV3-Small,mobilenet_v3_small_cifar,1024,1.6204,114,99.9089,66.06,66.29,85.79,1.56775,28.18915,403.08
+P1_Baseline_MobileNetV3Small,MobileNetV3-Small,mobilenet_v3_small_cifar,2026,1.6204,99,99.9556,65.96,65.85,86.3,1.53278,29.11205,396.47
+P1_EfficientViM_Mini,EfficientViM-Mini,efficientvim_cifar_mini,42,2.2379,102,99.9556,67.8,67.88,86.16,1.50812,66.10548333333332,775.98
+P1_EfficientViM_Mini,EfficientViM-Mini,efficientvim_cifar_mini,1024,2.2379,112,99.9556,68.12,67.28,86.65,1.50075,63.41758333333334,767.23
+P1_EfficientViM_Mini,EfficientViM-Mini,efficientvim_cifar_mini,2026,2.2379,109,99.96,68.04,67.14,85.86,1.52948,63.49421666666665,767.23
+P1_KD_EfficientViM_Mini,EfficientViM-Mini + KD,efficientvim_cifar_mini,42,2.2379,119,99.9289,68.9,68.15,85.17,1.67769,66.10210000000001,899.88
+P1_KD_EfficientViM_Mini,EfficientViM-Mini + KD,efficientvim_cifar_mini,1024,2.2379,114,99.9133,67.66,67.52,84.92,1.70978,65.3506,899.88
+P1_KD_EfficientViM_Mini,EfficientViM-Mini + KD,efficientvim_cifar_mini,2026,2.2379,116,99.9333,67.86,67.35,84.74,1.71948,65.19375,899.88
+P1_EfficientViM_M1,EfficientViM-M1,efficientvim_cifar_m1,42,5.9377,109,99.9689,68.64,68.68,86.53,1.50391,80.06073333333333,1412.97
+P1_EfficientViM_M1,EfficientViM-M1,efficientvim_cifar_m1,1024,5.9377,105,99.9667,69.48,68.62,87.19,1.47693,80.20084999999999,1414.56
+P1_EfficientViM_M1,EfficientViM-M1,efficientvim_cifar_m1,2026,5.9377,120,99.9778,69.62,69.34,86.2,1.51913,80.32209999999999,1414.56
+P1_Ablation_ConvEquiv,Ablation: ConvEquiv,efficientvim_cifar_m1_conv_equiv,42,5.8609,110,99.96,70.48,68.69,87.51,1.50379,82.1855,1419.35
+P1_Ablation_ConvEquiv,Ablation: ConvEquiv,efficientvim_cifar_m1_conv_equiv,1024,5.8609,119,99.9644,70.44,69.8,87.8,1.45688,85.12196666666665,1436.33
+P1_Ablation_ConvEquiv,Ablation: ConvEquiv,efficientvim_cifar_m1_conv_equiv,2026,5.8609,106,99.9733,69.72,68.66,87.07,1.52132,83.20056666666666,1419.35
+P1_Baseline_ResNet18,ResNet-18,resnet18_cifar,42,11.2201,113,99.9844,75.2,75.45,91.32,1.21937,39.86443333333333,570.52
+P1_Baseline_ResNet18,ResNet-18,resnet18_cifar,1024,11.2201,115,99.98,75.74,75.08,91.48,1.2093,38.727,528.51
+P1_Baseline_ResNet18,ResNet-18,resnet18_cifar,2026,11.2201,116,99.9822,75.88,75.28,91.27,1.20857,38.689049999999995,528.51
