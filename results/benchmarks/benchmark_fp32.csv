@@ -1,0 +1,21 @@
+model_name,device,git_commit,image_size,batch_size,precision,params_m,flops_m,batch_latency_ms,latency_ms_per_img,throughput_img_s,peak_mem_mb,warmup_iters,measure_iters
+resnet18_cifar,NVIDIA GeForce RTX 4050 Laptop GPU,6e03168,32,1,fp32,11.2201,556.71,3.0118,3.0118,332.03,60.8,50,100
+resnet18_cifar,NVIDIA GeForce RTX 4050 Laptop GPU,6e03168,32,16,fp32,11.2201,556.71,3.3597,0.21,4762.32,67.56,50,100
+resnet18_cifar,NVIDIA GeForce RTX 4050 Laptop GPU,6e03168,32,64,fp32,11.2201,556.71,11.2199,0.1753,5704.15,131.87,50,100
+resnet18_cifar,NVIDIA GeForce RTX 4050 Laptop GPU,6e03168,32,128,fp32,11.2201,556.71,23.8603,0.1864,5364.56,212.87,50,100
+mobilenet_v3_small_cifar,NVIDIA GeForce RTX 4050 Laptop GPU,6e03168,32,1,fp32,1.6204,18.53,7.1177,7.1177,140.49,16.05,50,100
+mobilenet_v3_small_cifar,NVIDIA GeForce RTX 4050 Laptop GPU,6e03168,32,16,fp32,1.6204,18.53,7.2193,0.4512,2216.28,25.22,50,100
+mobilenet_v3_small_cifar,NVIDIA GeForce RTX 4050 Laptop GPU,6e03168,32,64,fp32,1.6204,18.53,7.2089,0.1126,8877.92,55.79,50,100
+mobilenet_v3_small_cifar,NVIDIA GeForce RTX 4050 Laptop GPU,6e03168,32,128,fp32,1.6204,18.53,7.0668,0.0552,18112.77,96.54,50,100
+efficientvim_cifar_mini,NVIDIA GeForce RTX 4050 Laptop GPU,6e03168,32,1,fp32,2.2379,94.36,15.2597,15.2597,65.53,17.99,50,100
+efficientvim_cifar_mini,NVIDIA GeForce RTX 4050 Laptop GPU,6e03168,32,16,fp32,2.2379,94.36,14.6258,0.9141,1093.95,37.1,50,100
+efficientvim_cifar_mini,NVIDIA GeForce RTX 4050 Laptop GPU,6e03168,32,64,fp32,2.2379,94.36,14.8893,0.2326,4298.39,95.05,50,100
+efficientvim_cifar_mini,NVIDIA GeForce RTX 4050 Laptop GPU,6e03168,32,128,fp32,2.2379,94.36,16.8525,0.1317,7595.31,171.33,50,100
+efficientvim_cifar_m1,NVIDIA GeForce RTX 4050 Laptop GPU,6e03168,32,1,fp32,5.9377,289.32,15.2462,15.2462,65.59,33.56,50,100
+efficientvim_cifar_m1,NVIDIA GeForce RTX 4050 Laptop GPU,6e03168,32,16,fp32,5.9377,289.32,15.0196,0.9387,1065.27,61.52,50,100
+efficientvim_cifar_m1,NVIDIA GeForce RTX 4050 Laptop GPU,6e03168,32,64,fp32,5.9377,289.32,16.242,0.2538,3940.41,153.25,50,100
+efficientvim_cifar_m1,NVIDIA GeForce RTX 4050 Laptop GPU,6e03168,32,128,fp32,5.9377,289.32,36.7414,0.287,3483.8,275.55,50,100
+efficientvim_cifar_m1_conv_equiv,NVIDIA GeForce RTX 4050 Laptop GPU,6e03168,32,1,fp32,5.8609,303.14,13.2896,13.2896,75.25,33.34,50,100
+efficientvim_cifar_m1_conv_equiv,NVIDIA GeForce RTX 4050 Laptop GPU,6e03168,32,16,fp32,5.8609,303.14,13.2019,0.8251,1211.95,62.84,50,100
+efficientvim_cifar_m1_conv_equiv,NVIDIA GeForce RTX 4050 Laptop GPU,6e03168,32,64,fp32,5.8609,303.14,16.0257,0.2504,3993.58,159.42,50,100
+efficientvim_cifar_m1_conv_equiv,NVIDIA GeForce RTX 4050 Laptop GPU,6e03168,32,128,fp32,5.8609,303.14,38.1867,0.2983,3351.96,288.19,50,100

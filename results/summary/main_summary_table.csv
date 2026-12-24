@@ -1,0 +1,7 @@
+Method,Model,Seeds,Params (M),FLOPs@32 (M),Val Top-1 (%),Test Top-1 (%),Test Top-5 (%),Test Top-1 Mean,Test Top-1 Std,Train Time (min/seed),Train Peak Mem (MB),BS=1 Latency (ms),BS=128 Throughput (img/s),Infer Peak Mem@128 (MB)
+MobileNetV3-Small,mobilenet_v3_small_cifar,3,1.62,18.5,66.21 ± 0.36,66.01 ± 0.24,86.30 ± 0.52,66.01333333333334,0.24090108620206624,27.9 ± 1.4,398.7,7.308,18112.8,96.5
+EfficientViM-Mini,efficientvim_cifar_mini,3,2.24,94.4,67.99 ± 0.17,67.43 ± 0.39,86.22 ± 0.40,67.43333333333334,0.3931072796748121,64.3 ± 1.5,770.1,15.22,7595.3,171.3
+EfficientViM-Mini + KD,efficientvim_cifar_mini,3,2.24,94.4,68.14 ± 0.67,67.67 ± 0.42,84.94 ± 0.22,67.67333333333333,0.42146569650843296,65.5 ± 0.5,899.9,15.22,7595.3,171.3
+EfficientViM-M1,efficientvim_cifar_m1,3,5.94,289.3,69.25 ± 0.53,68.88 ± 0.40,86.64 ± 0.50,68.88000000000001,0.3994996871087623,80.2 ± 0.1,1414.0,14.998,3483.8,275.6
+Ablation: ConvEquiv,efficientvim_cifar_m1_conv_equiv,3,5.86,303.1,70.21 ± 0.43,69.05 ± 0.65,87.46 ± 0.37,69.05,0.6496922348312315,83.5 ± 1.5,1425.0,13.392,3352.0,288.2
+ResNet-18,resnet18_cifar,3,11.22,556.7,75.61 ± 0.36,75.27 ± 0.19,91.36 ± 0.11,75.27,0.1852025917745236,39.1 ± 0.7,542.5,3.461,5364.6,212.9
