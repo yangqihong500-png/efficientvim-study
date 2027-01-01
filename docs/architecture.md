@@ -18,7 +18,7 @@ flowchart LR
     I --> J["最终预测 Logits (B, 100)"]
 ```
 
-## 2. 论文原设置与本课程设置并列对照（防不当等价）
+## 2. 原论文设置与本实验设置对照
 
 | 维度 | 论文原设置（EfficientViM-M1, CVPR 2025） | 本课程设置（CIFAR-100 课程复现） | 缩减/适配依据 |
 | :--- | :--- | :--- | :--- |
@@ -28,6 +28,6 @@ flowchart LR
 | **通道与深度** | `embed=[128,192,320]`, `depths=[2,2,2]` | 主模型保持 M1 `[128,192,320]`；拓展 Mini 版 `[64,128,192]` | 主模型复现 M1 骨干，Mini 版补齐 2M 参数档 Pareto 前沿 |
 | **隐藏状态数 $N$** | `[49, 25, 9]` | 主模型 `[49, 25, 9]`；Mini 版 `[32, 16, 8]` | 保持递减状态数调度与 $N < L$ 压缩比 |
 | **训练轮数与 Batch** | 300/450 epochs，BS=2048，多卡训练 | 100–150 epochs，BS=128（AMP fp16），单卡 RTX 4050 6GB | 适配单卡 6GB 显存并确保三模型×三种子公平可完成 |
-| **对比基线** | SHViT、MobileNetV3-L、EfficientViT 等 | CIFAR 适配版 ResNet-18、MobileNetV3-Small | 严格对齐指导书项目 1 最低要求，且统一 CIFAR Stem 适配 |
-| **关键消融** | 替换 NC-SSD/SA、多头、去 MSF 等 | ① 去掉 HSM（`none`）② **等容量卷积替代 HSM（`conv_equiv`）** ③ 去 MSF（可选） | 直接严格检验课程假设 H2（区分机制增益与参数量增益） |
-| **效率测量** | RTX 3090，BS=256 吞吐与延迟 | RTX 4050 6GB，预热 50–100 次 + CUDA 同步，测 BS=1 延迟、多 BS 吞吐曲线、多分辨率延迟与峰值显存 | 直接检验课程假设 H3（理论 FLOPs vs 实测延迟排序） |
+| **对比基线** | SHViT、MobileNetV3-L、EfficientViT 等 | CIFAR 适配版 ResNet-18、MobileNetV3-Small | CIFAR-100 常用强/轻量卷积基线，均做标准 CIFAR Stem 适配 |
+| **关键消融** | 替换 NC-SSD/SA、多头、去 MSF 等 | ① 去掉 HSM（`none`）② **等容量卷积替代 HSM（`conv_equiv`）** ③ 去 MSF（可选） | 检验 HSM 机制相对等容量卷积的贡献（假设 H2） |
+| **效率测量** | RTX 3090，BS=256 吞吐与延迟 | RTX 4050 6GB，预热 50–100 次 + CUDA 同步，测 BS=1 延迟、多 BS 吞吐曲线、多分辨率延迟与峰值显存 | 对比理论 FLOPs 与实测延迟/吞吐差异（假设 H3） |
