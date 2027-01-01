@@ -272,20 +272,20 @@ def plot_pareto_frontier(summary_df: pd.DataFrame, out_dir: Path) -> None:
 
     # 为相近散点配置专属文字偏移，避免标签重叠
     offsets_params: dict[str, tuple[int, int]] = {
-        "MobileNetV3-Small": (8, -2),
-        "EfficientViM-Mini": (8, -10),
-        "EfficientViM-Mini + KD": (8, 6),
-        "EfficientViM-M1": (8, -11),
-        "Ablation: ConvEquiv": (-95, 8),
-        "ResNet-18": (-60, -12),
+        "MobileNetV3-Small": (9, -3),
+        "EfficientViM-Mini": (9, -12),
+        "EfficientViM-Mini + KD": (9, 9),
+        "EfficientViM-M1": (9, -10),
+        "Ablation: ConvEquiv": (-96, 10),
+        "ResNet-18": (-64, -4),
     }
     offsets_lat: dict[str, tuple[int, int]] = {
-        "ResNet-18": (8, -4),
-        "MobileNetV3-Small": (8, -2),
-        "Ablation: ConvEquiv": (-95, 8),
-        "EfficientViM-M1": (-95, -14),
-        "EfficientViM-Mini + KD": (-120, 6),
-        "EfficientViM-Mini": (-100, -12),
+        "ResNet-18": (9, -3),
+        "MobileNetV3-Small": (9, -3),
+        "Ablation: ConvEquiv": (-102, 12),
+        "EfficientViM-M1": (-28, 22),
+        "EfficientViM-Mini + KD": (-128, 2),
+        "EfficientViM-Mini": (-110, -20),
     }
 
     # 左图：Test Top-1 vs Params (M)
@@ -321,7 +321,7 @@ def plot_pareto_frontier(summary_df: pd.DataFrame, out_dir: Path) -> None:
     axes[0].plot(
         pareto_x, pareto_y, "--", color="black", alpha=0.6, label="Pareto Frontier"
     )
-    axes[0].set_title("Accuracy vs. Parameters on CIFAR-100 (Test, 3 Seeds)")
+    axes[0].set_title("Accuracy vs. Parameters on CIFAR-100 (Test, n=3)")
     axes[0].set_xlabel("Parameters (M) ↓")
     axes[0].set_ylabel("Test Top-1 Accuracy (%) ↑")
     axes[0].set_xlim(0.8, 12.6)
@@ -330,6 +330,11 @@ def plot_pareto_frontier(summary_df: pd.DataFrame, out_dir: Path) -> None:
     # 右图：Test Top-1 vs BS=1 Latency (ms)
     valid_lat = valid.dropna(subset=["BS=1 Latency (ms)"])
     if not valid_lat.empty:
+        arrow_labels = {
+            "EfficientViM-M1",
+            "EfficientViM-Mini + KD",
+            "EfficientViM-Mini",
+        }
         for _, row in valid_lat.iterrows():
             label = str(row["Method"])
             axes[1].errorbar(
@@ -342,17 +347,23 @@ def plot_pareto_frontier(summary_df: pd.DataFrame, out_dir: Path) -> None:
                 color=COLORS.get(label, "#333333"),
                 label=label,
             )
+            arrow_kw = (
+                {"arrowstyle": "-", "color": "#888888", "lw": 0.75}
+                if label in arrow_labels
+                else None
+            )
             axes[1].annotate(
                 label,
                 (row["BS=1 Latency (ms)"], row["Test Top-1 Mean"]),
                 textcoords="offset points",
                 xytext=offsets_lat.get(label, (6, 4)),
                 fontsize=8.2,
+                arrowprops=arrow_kw,
             )
-        axes[1].set_title("Accuracy vs. Batch-1 Latency (RTX 4050 FP32, 32x32)")
+        axes[1].set_title("Accuracy vs. Batch-1 Latency (RTX 4050 FP32, 32x32, n=3)")
         axes[1].set_xlabel("Batch-1 Latency (ms/img) ↓")
         axes[1].set_ylabel("Test Top-1 Accuracy (%) ↑")
-        axes[1].set_xlim(2.5, 16.8)
+        axes[1].set_xlim(2.5, 17.5)
         axes[1].grid(True, linestyle="--", alpha=0.4)
 
     fig.tight_layout()
@@ -386,10 +397,12 @@ def plot_efficiency_curves(bench_fp32: pd.DataFrame | None, out_dir: Path) -> No
     axes[0].set_xlabel("Batch Size")
     axes[0].set_ylabel("Throughput (images/sec) ↑")
     axes[0].set_xscale("log", base=2)
+    axes[0].set_xticks([1, 16, 64, 128])
+    axes[0].set_xticklabels(["1", "16", "64", "128"])
     axes[0].grid(True, linestyle="--", alpha=0.4)
     axes[0].legend(fontsize=8.5)
 
-    # 右图：不同输入分辨率（32/64/224）下 batch-1 延迟对比
+    # 右图：不同输入分辨率（32/64/128/224）下 batch-1 延迟对比
     b_bs1 = bench_fp32[bench_fp32["batch_size"] == 1]
     for m_name, lbl in model_to_label.items():
         sub = b_bs1[b_bs1["model_name"] == m_name].sort_values("image_size")
@@ -404,8 +417,10 @@ def plot_efficiency_curves(bench_fp32: pd.DataFrame | None, out_dir: Path) -> No
             color=COLORS.get(lbl, "#333333"),
         )
     axes[1].set_title("Batch-1 Latency vs. Input Resolution (RTX 4050 FP32)")
-    axes[1].set_xlabel("Input Resolution (H = W)")
+    axes[1].set_xlabel("Input Resolution (H = W, px)")
     axes[1].set_ylabel("Batch-1 Latency (ms/img) ↓")
+    axes[1].set_xticks([32, 64, 128, 224])
+    axes[1].set_xticklabels(["32", "64", "128", "224"])
     axes[1].grid(True, linestyle="--", alpha=0.4)
     axes[1].legend(fontsize=8.5)
 
@@ -425,12 +440,12 @@ def plot_ablation_and_kd(runs_df: pd.DataFrame, out_dir: Path) -> None:
         (
             axes[0],
             ["EfficientViM-M1", "Ablation: ConvEquiv"],
-            "H2 Ablation: HSM-SSD (5.94M) vs. ConvEquiv (5.86M)",
+            "H2 Ablation: HSM-SSD (5.94M) vs. ConvEquiv (5.86M) (n=3)",
         ),
         (
             axes[1],
             ["EfficientViM-Mini", "EfficientViM-Mini + KD"],
-            "Extension: Knowledge Distillation on Mini (2.24M)",
+            "Extension: Knowledge Distillation on Mini (2.24M) (n=3)",
         ),
     ]
 
@@ -526,26 +541,48 @@ def analyze_per_class_errors(
     top_gain = comp.nlargest(8, "diff_m1_vs_mobilenet").sort_values(
         "diff_m1_vs_mobilenet"
     )
-    axes[0].barh(
+    bars_l = axes[0].barh(
         top_gain["class_name"],
         top_gain["diff_m1_vs_mobilenet"],
         color="#55A868",
         alpha=0.85,
     )
-    axes[0].set_title("Top-8 Classes: EfficientViM-M1 Gain over MobileNetV3-Small")
+    for bar, val in zip(bars_l, top_gain["diff_m1_vs_mobilenet"], strict=True):
+        axes[0].text(
+            val + 0.25,
+            bar.get_y() + bar.get_height() / 2.0,
+            f"+{val:.1f}%",
+            va="center",
+            ha="left",
+            fontsize=8.2,
+            color="#224B2D",
+        )
+    axes[0].set_xlim(0.0, float(top_gain["diff_m1_vs_mobilenet"].max()) + 2.4)
+    axes[0].set_title("Top-8 Classes: EfficientViM-M1 Gain over MobileNetV3 (3 Seeds)")
     axes[0].set_xlabel("Accuracy Gain (percentage points) ↑")
     axes[0].grid(True, axis="x", linestyle="--", alpha=0.4)
 
     worst_gap = comp.nsmallest(8, "diff_m1_vs_resnet").sort_values(
         "diff_m1_vs_resnet", ascending=False
     )
-    axes[1].barh(
+    bars_r = axes[1].barh(
         worst_gap["class_name"],
         worst_gap["diff_m1_vs_resnet"],
         color="#C44E52",
         alpha=0.85,
     )
-    axes[1].set_title("Top-8 Failure Gap: EfficientViM-M1 vs. ResNet-18")
+    for bar, val in zip(bars_r, worst_gap["diff_m1_vs_resnet"], strict=True):
+        axes[1].text(
+            val - 0.3,
+            bar.get_y() + bar.get_height() / 2.0,
+            f"{val:.1f}%",
+            va="center",
+            ha="right",
+            fontsize=8.2,
+            color="#6E1E21",
+        )
+    axes[1].set_xlim(float(worst_gap["diff_m1_vs_resnet"].min()) - 3.2, 0.0)
+    axes[1].set_title("Top-8 Failure Gap: EfficientViM-M1 vs. ResNet-18 (3 Seeds)")
     axes[1].set_xlabel("Accuracy Difference (percentage points)")
     axes[1].grid(True, axis="x", linestyle="--", alpha=0.4)
 
