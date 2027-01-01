@@ -57,7 +57,7 @@ def knowledge_distillation_loss(
     alpha: float = 0.5,
     label_smoothing: float = 0.0,
 ) -> torch.Tensor:
-    """计算知识蒸馏损失（指导书项目 1 公式）。
+    """计算软目标 KL 知识蒸馏损失。
 
     L_KD = (1 - alpha) * L_CE(z_s, y)
            + alpha * T^2 * KL(softmax(z_t / T) || softmax(z_s / T))

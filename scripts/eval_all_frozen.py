@@ -1,8 +1,4 @@
-"""方案冻结后一次性对全部已完成模型执行独立测试集无偏评估。
-
-仅评估已在验证集上选定的 best_model.pt，输出逐样本预测、逐类准确率、
-混淆矩阵与 eval_test_summary.json，绝不回流调参。
-"""
+"""对各组已完成训练的 best_model.pt 统一执行测试集评估并导出预测与混淆矩阵。"""
 
 from __future__ import annotations
 

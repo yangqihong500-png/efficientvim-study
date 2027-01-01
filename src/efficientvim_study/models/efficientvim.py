@@ -290,35 +290,30 @@ class HSMSSD(nn.Module):
                 f"HSMSSD expects square token grid L=H*H, got L={seq_len}."
             )
 
-        # Step 1-2: 生成 B, C, dt 并经局部 3x3 DWConv 平滑 -> 各为 (B, N, L)
+        # 生成状态参数 B, C, dt 并做局部 3x3 平滑
         bcdt = self.dw(self.bcdt_proj(x).view(batch, -1, height, height)).flatten(2)
         b_mat, c_mat, dt = torch.split(
             bcdt, [self.state_dim, self.state_dim, self.state_dim], dim=1
         )
 
-        # Step 3: 状态级重要性权重 A ∈ (B, N, L)，单头设计避免多头 copy/reshape 开销
+        # 状态级归一化权重 A ∈ (B, N, L)
         a_mat = (dt + self.A.view(1, -1, 1)).softmax(dim=-1)
 
-        # Step 4: 序列压缩到隐藏状态 h_in ∈ (B, D, N)  [O(LND)]
+        # 压缩到隐藏状态 (B, D, N)
         ab = a_mat * b_mat
         h = x @ ab.transpose(-2, -1)
 
-        # Step 5-6: 在压缩的隐藏状态空间执行线性投影与 SiLU 门控  [O(ND^2)]
+        # 隐藏状态空间投影与门控
         h, z = torch.split(self.hz_proj(h), [self.d_inner, self.d_inner], dim=1)
         h = self.out_proj(h * self.act(z) + h * self.D)
 
-        # Step 7: 通过 C 广播回二维空间 (B, D, H, W)  [O(LND)]
+        # 广播回空间维度 (B, D, H, W)
         y = (h @ c_mat).view(batch, -1, height, height).contiguous()
         return y, h
 
 
 class EquivConvMixer(nn.Module):
-    """H2 消融模块：用近似等参数量（~3D^2）的局部卷积+门控替代 HSM-SSD。
-
-    保留与 HSM-SSD 相同的通道投影容量（D->2D 门控 + D->D 输出）与 SiLU 激活，
-    但将全局隐藏状态压缩替换为局部 3x3 深度卷积，从而分离「全局状态空间混合」
-    与「单纯参数量」的贡献。
-    """
+    """等参数量局部深度卷积+门控替代模块，用于对照消融 HSM-SSD。"""
 
     def __init__(self, d_model: int, ssd_expand: float = 1.0) -> None:
         super().__init__()

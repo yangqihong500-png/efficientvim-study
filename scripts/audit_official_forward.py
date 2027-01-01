@@ -1,8 +1,4 @@
-"""官方 EfficientViM-M1 单批前向审计脚本（对应指导书「层级 A 运行复核」）。
-
-用于验证官方仓库在当前 GPU 环境下的模型构建、参数量、FLOPs，以及
-224x224（论文原设置）与 32x32（CIFAR-100 尺寸）在各 Stage 的特征图和隐藏状态尺寸。
-"""
+"""官方 EfficientViM-M1 前向形状与 FLOPs 检查脚本。"""
 
 from __future__ import annotations
 
@@ -47,7 +43,7 @@ def main() -> None:
     if not cls_dir.exists():
         raise FileNotFoundError(f"未找到官方仓库 classification 目录: {cls_dir}")
 
-    # 仅在独立审计脚本中引入参考仓库路径；正式代码放在 src/ 并以可编辑包导入。
+    # 临时添加官方仓库路径用于核对前向形状
     sys.path.insert(0, str(cls_dir))
     from models.EfficientViM import EfficientViM_M1  # noqa: PLC0415
 

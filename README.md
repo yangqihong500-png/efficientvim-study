@@ -95,6 +95,10 @@ python -m efficientvim_study.cli benchmark \
   --image-sizes 32 64 224 \
   --batch-sizes 1 16 64 128 \
   --precision fp32 --warmup 50 --iters 100
+
+# 5. 自动汇总原始结果并生成主表与 300-DPI 论文插图
+python scripts/summarize_results.py
+python scripts/generate_arch_figure.py
 ```
 
 ## 测试和代码检查命令
@@ -118,7 +122,7 @@ pytest --cov=efficientvim_study --cov-report=term-missing
 | Ablation: ConvEquiv | 5.86 | 303.1 | 70.21 ± 0.43 | 69.05 ± 0.65 | 87.46 ± 0.37 | 83.5 ± 1.5 | 13.392 | 3352.0 | 288.2 |
 | ResNet-18 | 11.22 | 556.7 | 75.61 ± 0.36 | **75.27 ± 0.19** | **91.36 ± 0.11** | 39.1 ± 0.7 | **3.461** | 5364.6 | 212.9 |
 
-完整实验总账见 [docs/experiments.md](docs/experiments.md)，环境锁定文件位于 `docs/environment/`，汇总表与 5 张 300-DPI 插图位于 `results/summary/`，完整课程论文复现报告（Markdown 与 PDF）位于 `paper/`。
+完整实验总账见 [docs/experiments.md](docs/experiments.md)，环境锁定文件位于 `docs/environment/`，汇总表与 6 张 300-DPI 插图位于 `results/summary/`，完整复现研究报告（Word/PDF/Markdown）位于 `paper/`。
 
 ## 团队分工
 

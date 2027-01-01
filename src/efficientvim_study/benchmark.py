@@ -1,11 +1,4 @@
-"""GPU / CPU 系统效率基准测量模块（直接检验假设 H3）。
-
-严格遵循指导书项目 1 步骤 6：
-- 测量前预热 50–100 次；
-- 每次计时前后执行 torch.cuda.synchronize()；
-- 固定输入分辨率、批大小与精度格式；
-- 同时统计参数量、FLOPs（若已安装 fvcore）、峰值推理显存、延迟与吞吐。
-"""
+"""GPU/CPU 推理效率测量模块，统计参数量、FLOPs、显存、延迟与吞吐。"""
 
 from __future__ import annotations
 

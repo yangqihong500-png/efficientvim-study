@@ -1,4 +1,4 @@
-"""实验配置的数据结构定义、YAML 读写与运行时校验（单一事实来源）。"""
+"""实验配置数据结构与 YAML 读写校验。"""
 
 from __future__ import annotations
 
@@ -34,7 +34,7 @@ class ModelConfig:
 
 @dataclass
 class TrainConfig:
-    """统一训练超参数配置（所有对比模型强制共享相同预算）。"""
+    """训练超参数配置。"""
 
     epochs: int = 120
     batch_size: int = 128

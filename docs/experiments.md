@@ -1,6 +1,6 @@
 # 仓库审计与实验记录总账（EfficientViM 课程复现项目）
 
-> 本文件严格遵循《深度学习》指导书（步骤 03、9.3 实验记录模板、附录）与《人工智能》工程代码规范（5.2 实验可复现），全程记录硬件、软件环境、上游仓库审计及每一次正式实验的完整可追溯证据。
+> 记录本项目的软硬件环境、上游官方仓库核对及全部正式实验运行结果。
 
 ---
 
@@ -8,13 +8,13 @@
 
 | 项目 | 记录值 | 证据来源 |
 | :--- | :--- | :--- |
-| **实验主机** | Windows 11 (`LAPTOP-I2TCFNV7`)，通过 Tailscale (`100.86.153.122`) 远程 SSH 连接 | `audit/nvidia_smi.txt` |
+| **实验主机** | Windows 11 + NVIDIA GeForce RTX 4050 Laptop GPU (6 GB) | `docs/environment/nvidia_smi.txt` |
 | **GPU** | NVIDIA GeForce RTX 4050 Laptop GPU（6141 MiB VRAM，105W TGP） | `nvidia-smi` |
 | **NVIDIA 驱动 / CUDA 上限** | Driver `596.49` / CUDA `13.2` | `nvidia-smi` |
 | **Python 版本** | Python 3.11（Windows 实际运行环境 `C:\Program Files\Python311`） | `pip install` 路径输出 |
 | **深度学习框架** | `torch==2.5.1+cu121`，`torchvision==0.20.1+cu121` | `audit/official_forward.txt` |
 | **关键辅助库** | `timm==1.0.32`，`fvcore==0.1.5.post20221221` | `pip install` 输出 |
-| **磁盘余量** | D 盘 `D:\dl-efficientvim` 约 24.6 GB 可用 | `dir` |
+| **磁盘余量** | 实验分区约 24.6 GB 可用 | `dir` |
 
 ---
 
@@ -25,7 +25,7 @@
 | **官方仓库地址** | `https://github.com/mlvlab/EfficientViM` |
 | **锁定 Commit 哈希** | `304340cb9c339b61669250d058525c9cdadd5e93` |
 | **开源许可证** | `MIT License`（Copyright (c) 2024 MLVLab） |
-| **本地参考目录** | Windows：`D:\dl-efficientvim\reference\EfficientViM`（仅审计参考，不混入自建仓库） |
+| **本地参考目录** | `reference/EfficientViM`（已加入 `.gitignore`，仅用于核对参考） |
 | **依赖审计发现** | 官方 `requirements.txt` 包含 Linux 专属 `triton` 与过时 `timm==0.5.4`；经源码审查 `classification/models/EfficientViM.py` 完全为纯 PyTorch 实现，不依赖 `triton` 或 `mamba-ssm`，在 Windows + PyTorch 2.5.1+cu121 + timm 1.0.32 下可直接运行。 |
 
 ---
@@ -34,7 +34,7 @@
 
 - **执行时间**：2026-12-16
 - **审计脚本**：`scripts/audit_official_forward.py`
-- **日志文件**：Windows `D:\dl-efficientvim\audit\official_forward.txt`
+- **日志文件**：`audit/official_forward.txt`（本地检查记录）
 
 ### 3.1 关键测量结果与论文对照
 
@@ -63,7 +63,7 @@
 
 ---
 
-## 4. 正式实验记录总表（按指导书 9.3 模板持续更新）
+## 4. 正式实验记录总表
 
 | 实验编号 | 研究问题 | 唯一改动 | 代码 Commit & 配置 | 环境与命令 | 关键结果（Val / Test / 资源） | 判断与结论 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |

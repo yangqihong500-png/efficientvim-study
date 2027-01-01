@@ -1,10 +1,4 @@
-"""CIFAR-100 公平基线模型与统一模型构建工厂。
-
-说明：
-- ResNet-18 与 MobileNetV3-Small 均针对 32x32 输入进行标准 CIFAR 步长适配，
-  避免 ImageNet 专用 4x/32x 下采样在 32x32 图像上过早压缩空间分辨率。
-- 所有适配细节均透明记录于配置与报告对照表中，确保与 EfficientViM-CIFAR 公平对比。
-"""
+"""CIFAR-100 适配版卷积基线（ResNet-18、MobileNetV3-Small）与模型构建入口。"""
 
 from __future__ import annotations
 
